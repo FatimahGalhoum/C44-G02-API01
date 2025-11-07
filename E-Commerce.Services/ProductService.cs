@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using E_Commerce.Domain.Contracts;
 using E_Commerce.Domain.Entities.ProductModule;
+using E_Commerce.Services.Specifications;
 using E_Commerce.Services_Abstraction;
+using E_Commerce.Shared;
 using E_Commerce.Shared.DTOs.ProductDTOs;
 using System;
 using System.Collections.Generic;
@@ -27,10 +29,19 @@ namespace E_Commerce.Services
             return _mapper.Map<IEnumerable<BrandDTO>>(brands);
         }
 
-        public async Task<IEnumerable<ProductDTO>> GetAllProductsAsync()
+        public async Task<PaginatedResult<ProductDTO>> GetAllProductsAsync(ProductQueryParams queryParams)
         {
-            var products = await _unitOfWork.GetRepository<Product, int>().GetAllAsync();
-            return _mapper.Map<IEnumerable<ProductDTO>>(products);
+            //Get All Products with brand and type
+            var repo = _unitOfWork.GetRepository<Product, int>();
+            var specification = new ProductWithTypeAndBrandSpecification(queryParams);
+            var products = await repo.GetAllAsync(specification);
+
+            var DataToReturn = _mapper.Map<IEnumerable<ProductDTO>>(products);
+            var ReturnedDataCount = DataToReturn.Count();
+
+            var countSpecification = new ProductCountSpecifications(queryParams);
+            var CountOfAllData = await repo.CountAsync(countSpecification);
+            return new PaginatedResult<ProductDTO>(queryParams.PageIndex, ReturnedDataCount, CountOfAllData, DataToReturn);
         }
 
         public async Task<IEnumerable<TypeDTO>> GetAllTypesAsync()
@@ -41,7 +52,9 @@ namespace E_Commerce.Services
 
         public async Task<ProductDTO> GetProductByIdAsync(int id)
         {
-            var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(id);
+            //Get By Id with type and brand
+            var specification =  new ProductWithTypeAndBrandSpecification(id);
+            var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(specification);
             return _mapper.Map<ProductDTO>(source: product);
         }
     }
