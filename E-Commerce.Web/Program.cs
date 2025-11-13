@@ -9,6 +9,7 @@ using E_Commerce.Services_Abstraction;
 using E_Commerce.Web.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using StackExchange.Redis;
 
 namespace E_Commerce.Web
 {
@@ -23,10 +24,10 @@ namespace E_Commerce.Web
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen(); 
+            builder.Services.AddSwaggerGen();
             builder.Services.AddDbContext<StoreDbContext>(options =>
             {
-               options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
             builder.Services.AddScoped<IDataInitializer, DataInitializer>();
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -35,6 +36,12 @@ namespace E_Commerce.Web
             builder.Services.AddAutoMapper(typeof(ServiceAssemblyReference).Assembly);//AutoMapper Version 14
             //builder.Services.AddAutoMapper(X => X.LicenseKey = "", typeof(ServiceAssemblyReference).Assembly);//AutoMapper Version 15
             //builder.Services.AddTransient<ProductPictureUrlResolver>();//No need to register this class because it is resolved by AutoMapper internally when add via Assembly
+            builder.Services.AddSingleton<IConnectionMultiplexer>(SP =>
+            {
+                return ConnectionMultiplexer.Connect(builder.Configuration.GetConnectionString("RedisConnection")!);
+            });
+            builder.Services.AddScoped<IBasketRepository, BasketRepository>();
+            builder.Services.AddScoped<IBasketService, BasketService>();
             #endregion
 
             var app = builder.Build();
@@ -59,7 +66,7 @@ namespace E_Commerce.Web
             app.UseAuthorization();
 
 
-            app.MapControllers(); 
+            app.MapControllers();
             #endregion
 
             await app.RunAsync();
