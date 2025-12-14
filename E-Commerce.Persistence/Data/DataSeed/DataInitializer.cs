@@ -1,5 +1,6 @@
 ﻿using E_Commerce.Domain.Contracts;
 using E_Commerce.Domain.Entities;
+using E_Commerce.Domain.Entities.OrderModule;
 using E_Commerce.Domain.Entities.ProductModule;
 using E_Commerce.Persistence.Data.DbContexts;
 using Microsoft.EntityFrameworkCore;
@@ -28,7 +29,8 @@ namespace E_Commerce.Persistence.Data.DataSeed
                 var hasProducts = await _dbContext.Products.AnyAsync();
                 var hasBrands = await _dbContext.ProductBrands.AnyAsync();
                 var hasTypes = await _dbContext.ProductTypes.AnyAsync();
-                if (hasBrands && hasTypes && hasProducts) return;
+                var hasDeliveryMethods = await _dbContext.Set<DeliveryMethod>().AnyAsync();
+                if (hasBrands && hasTypes && hasProducts && hasDeliveryMethods) return;
 
                 if (!hasBrands) 
                     await SeedDataFromJsonAsync<ProductBrand, int>("brands.json", _dbContext.ProductBrands);
@@ -38,6 +40,8 @@ namespace E_Commerce.Persistence.Data.DataSeed
 
                 if (!hasProducts)
                     await SeedDataFromJsonAsync<Product, int>("products.json", _dbContext.Products);
+                if (!hasDeliveryMethods)
+                    await SeedDataFromJsonAsync<DeliveryMethod, int>("delivery.json", _dbContext.Set<DeliveryMethod>());
                 await _dbContext.SaveChangesAsync();
             }
             catch (Exception ex)
