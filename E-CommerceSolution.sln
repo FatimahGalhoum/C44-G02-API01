@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36518.9 d17.14
+VisualStudioVersion = 17.14.36518.9
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "E-Commerce.Web", "E-Commerce.Web\E-Commerce.Web.csproj", "{351FB7DF-0DA4-4269-903D-00767A705BB6}"
 EndProject
@@ -22,6 +22,12 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "E-Commerce.Presentation", "E-Commerce.Presentation\E-Commerce.Presentation.csproj", "{7A6D5A0C-20F6-47A8-A489-225EBA06450D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "E-Commerce.Shared", "E-Commerce.Shared\E-Commerce.Shared.csproj", "{BA5C508E-3B51-4F86-8D03-C95F1F0E5FE4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "UILayer", "UILayer", "{3D52FAD1-2B17-417A-B5A1-DA20D4004E0E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "AdminDashboard", "AdminDashboard", "{6FF9AA09-4EBD-4BE3-8805-9B1A6CB56F86}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Admin.Dashboard", "Admin.Dashboard\Admin.Dashboard.csproj", "{8EDEC165-A839-4EF9-BFB3-3D9C4BF8DE4F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -57,6 +63,10 @@ Global
 		{BA5C508E-3B51-4F86-8D03-C95F1F0E5FE4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BA5C508E-3B51-4F86-8D03-C95F1F0E5FE4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BA5C508E-3B51-4F86-8D03-C95F1F0E5FE4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8EDEC165-A839-4EF9-BFB3-3D9C4BF8DE4F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8EDEC165-A839-4EF9-BFB3-3D9C4BF8DE4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8EDEC165-A839-4EF9-BFB3-3D9C4BF8DE4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8EDEC165-A839-4EF9-BFB3-3D9C4BF8DE4F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -68,6 +78,8 @@ Global
 		{2CABB0A5-7E56-45BA-AC74-E2E819D1CF07} = {0966EE4F-6E61-4500-939C-093FA26C27E1}
 		{BA9EF580-1666-4258-A697-4A4D1BB450D8} = {EB71E3EA-2862-4044-A2B6-3B5D6EA0355D}
 		{7A6D5A0C-20F6-47A8-A489-225EBA06450D} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{6FF9AA09-4EBD-4BE3-8805-9B1A6CB56F86} = {3D52FAD1-2B17-417A-B5A1-DA20D4004E0E}
+		{8EDEC165-A839-4EF9-BFB3-3D9C4BF8DE4F} = {6FF9AA09-4EBD-4BE3-8805-9B1A6CB56F86}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {3BEAAEB5-F8F5-490A-861C-DBF0607A46E5}
