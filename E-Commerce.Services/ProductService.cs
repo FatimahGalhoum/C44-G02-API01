@@ -25,6 +25,8 @@ namespace E_Commerce.Services
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
+
+
         public async Task<IEnumerable<BrandDTO>> GetAllBrandsAsync()
         {
             var brands = await _unitOfWork.GetRepository<ProductBrand, int>().GetAllAsync();
