@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace E_Commerce.Services.Specifications
 {
-    internal class ProductWithTypeAndBrandSpecification : BaseSpecifications<Product, int>
+    public class ProductWithTypeAndBrandSpecification : BaseSpecifications<Product, int>
     {
 
         //Get Product By Id
@@ -21,7 +21,7 @@ namespace E_Commerce.Services.Specifications
 
         //Get All Products
         //Filter: brandId and typeId
-        public ProductWithTypeAndBrandSpecification(ProductQueryParams queryParams)
+        public ProductWithTypeAndBrandSpecification(ProductQueryParams queryParams, bool DashBoard = false)
             : base(ProductSpecificationsHelper.GetProductCriteria(queryParams))
         {
             AddIncludes(P => P.ProductType);
@@ -46,6 +46,7 @@ namespace E_Commerce.Services.Specifications
                     break;
             }
 
+            if(!DashBoard)
             ApplyPagination(queryParams.PageSize, queryParams.PageIndex);
 
         }

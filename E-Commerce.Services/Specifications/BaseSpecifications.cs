@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace E_Commerce.Services.Specifications
 {
-    internal abstract class BaseSpecifications<TEntity, TKey> : ISpecifications<TEntity, TKey> where TEntity : BaseEntity<TKey>
+    public abstract class BaseSpecifications<TEntity, TKey> : ISpecifications<TEntity, TKey> where TEntity : BaseEntity<TKey>
     {
 
         public Expression<Func<TEntity, bool>> Criteria { get; }
