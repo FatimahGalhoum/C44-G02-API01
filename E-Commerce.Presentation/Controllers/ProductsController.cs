@@ -22,7 +22,7 @@ namespace E_Commerce.Presentation.Controllers
             _productService = productService;
         }
         //GetAllProducts
-        [Authorize(Roles = "SuperAdmin")]
+        //[Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         [RedisCache]
         //Get : BaseUrl/api/Products

@@ -1,5 +1,6 @@
 ﻿using E_Commerce.Shared.CommonResult;
 using E_Commerce.Shared.DTOs.IdentityDTOs;
+using E_Commerce.Shared.DTOs.OrderDTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,5 +21,11 @@ namespace E_Commerce.Services_Abstraction
         
         Task<bool> CheckEmailAsync(string email);
         Task<Result<UserDTO>> GetUserByEmailAsync(string email);
+
+        //GetCurrentUserAddress
+        Task<Result<AddressDTO>> GetCurrentUserAddressAsync(string email);
+
+        //UpdateUserAddress
+        Task<Result<AddressDTO>> UpdateUserAddressAsync(string email, AddressDTO addressDTO);
     }
 }

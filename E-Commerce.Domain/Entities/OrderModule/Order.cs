@@ -12,6 +12,7 @@ namespace E_Commerce.Domain.Entities.OrderModule
         public DateTimeOffset OrderDate { get; set; } = DateTimeOffset.Now;
         public OrderAddress Address { get; set; } = default!;
         public OrderStatus OrderStatus { get; set; } = OrderStatus.Pending;
+        public string PaymentIntentId { get; set; } = default!;
         public DeliveryMethod DeliveryMethod { get; set; } = default!;
         public int DeliveryMethodId { get; set; } //FK
         public ICollection<OrderItem> Items { get; set; } = [];
