@@ -1,8 +1,11 @@
-﻿using E_Commerce.Domain.Entities.IdentityModule;
+﻿using AutoMapper;
+using E_Commerce.Domain.Entities.IdentityModule;
 using E_Commerce.Services_Abstraction;
 using E_Commerce.Shared.CommonResult;
 using E_Commerce.Shared.DTOs.IdentityDTOs;
+using E_Commerce.Shared.DTOs.OrderDTOs;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System;
@@ -19,17 +22,33 @@ namespace E_Commerce.Services
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IConfiguration _configuration;
+        private readonly IMapper _mapper;
 
-        public AuthenticationService(UserManager<ApplicationUser> userManager, IConfiguration configuration)
+        public AuthenticationService(UserManager<ApplicationUser> userManager, IConfiguration configuration, IMapper mapper)
         {
             _userManager = userManager;
             _configuration = configuration;
+            _mapper = mapper;
         }
 
         public async Task<bool> CheckEmailAsync(string email)
         {
             var user = await _userManager.FindByEmailAsync(email);
             return user != null;
+        }
+
+        public async Task<Result<AddressDTO>> GetCurrentUserAddressAsync(string email)
+        {
+            var user = await _userManager.Users
+                .Include(u => u.Address)
+                .FirstOrDefaultAsync(u => u.Email == email);
+
+            if (user is null)
+                return Error.NotFound("User.NotFound", $"User with this Email {email} was not Found");
+
+            //if (user.Address is null) return Error.NotFound("Address.NotFound", $"Address associated with this Email {email} was not Found");
+
+            return _mapper.Map<AddressDTO>(user.Address);
         }
 
         public async Task<Result<UserDTO>> GetUserByEmailAsync(string email)
@@ -39,7 +58,6 @@ namespace E_Commerce.Services
                 return Error.NotFound("User.NotFound", $"No User With Email: {email}");
             return new UserDTO(user.Email!, user.DisplayName, await CreateTokenAsync(user));
         }
-
 
         public async Task<Result<UserDTO>> LoginAsync(LoginDTO loginDTO)
         {
@@ -73,6 +91,32 @@ namespace E_Commerce.Services
 
             return identityResult.Errors.Select(e => Error.Validation(e.Code, e.Description)).ToList();
 
+        }
+
+        public async Task<Result<AddressDTO>> UpdateUserAddressAsync(string email, AddressDTO addressDTO)
+        {
+            var user = await _userManager.Users
+                .Include(u => u.Address)
+                .FirstOrDefaultAsync(u => u.Email == email);
+
+            if (user is null)
+                return Error.NotFound("User.NotFound", $"User with this Email {email} was not Found");
+
+            if(user.Address is not null)
+            {
+                user.Address.FirstName = addressDTO.FirstName;
+                user.Address.LastName = addressDTO.LastName;
+                user.Address.City = addressDTO.City;
+                user.Address.Country = addressDTO.Country;
+                user.Address.Street = addressDTO.Street;
+            }
+            else
+            {
+                user.Address = _mapper.Map<Address>(addressDTO);
+            }
+
+            await _userManager.UpdateAsync(user);
+            return _mapper.Map<AddressDTO>(user.Address);
         }
 
         private async Task<string> CreateTokenAsync(ApplicationUser user) 

@@ -1,6 +1,8 @@
 ﻿using E_Commerce.Services_Abstraction;
 using E_Commerce.Shared.DTOs.IdentityDTOs;
+using E_Commerce.Shared.DTOs.OrderDTOs;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
@@ -51,6 +53,27 @@ namespace E_Commerce.Presentation.Controllers
         {
             var email = User.FindFirstValue(ClaimTypes.Email)!;
             var result = await _authenticationService.GetUserByEmailAsync(email);
+            return HandleResult(result);
+        }
+
+        [ProducesResponseType<AddressDTO>(StatusCodes.Status200OK)]
+        [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+        [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
+        [Authorize]
+        [HttpGet("Address")]
+        public async Task<ActionResult<AddressDTO>> GetCurrentUserAddress()
+        {
+            var email = User.FindFirstValue(ClaimTypes.Email)!;
+            var result = await _authenticationService.GetCurrentUserAddressAsync(email);
+            return HandleResult(result);
+        }
+
+        [Authorize]
+        [HttpPut("Address")]
+        public async Task<ActionResult<AddressDTO>> UpdateUserAddress(AddressDTO addressDTO)
+        {
+            var email = User.FindFirstValue(ClaimTypes.Email)!;
+            var result = await _authenticationService.UpdateUserAddressAsync(email, addressDTO);
             return HandleResult(result);
         }
     }

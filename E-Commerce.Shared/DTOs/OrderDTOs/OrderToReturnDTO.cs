@@ -26,6 +26,7 @@ namespace E_Commerce.Shared.DTOs.OrderDTOs
         public ICollection<OrderItemDTO> Items { get; init; } = new List<OrderItemDTO>();
         public AddressDTO Address { get; init; } = default!;
         public string DeliveryMethod { get; init; } = default!;
+        public string PaymentIntentId { get; init; }
         public string OrderStatus { get; init; } = default!;
         public DateTimeOffset OrderDate { get; init; }
         public decimal SubTotal { get; init; }

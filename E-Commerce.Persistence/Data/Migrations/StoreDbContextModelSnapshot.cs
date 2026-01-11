@@ -69,6 +69,10 @@ namespace E_Commerce.Persistence.Data.Migrations
                     b.Property<int>("OrderStatus")
                         .HasColumnType("int");
 
+                    b.Property<string>("PaymentIntentId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<decimal>("Subtotal")
                         .HasPrecision(8, 2)
                         .HasColumnType("decimal(8,2)");
